@@ -63,3 +63,9 @@ npx playwright test
 - Commentary counts and readable comment records come from the HistoricalChristianFaith Commentaries Database; see `commentary/README.md` for regeneration and rights handling.
 - The frontend preserves the Bible Contabulate interaction model while remapping the hierarchy to testament/book/chapter/verse.
 - Tokenization preserves German letters, including umlauts and `ß`, in both the build output and browser-side verse search.
+
+## English dictionary reading aids
+
+The lookup above the term field inserts corpus-linked German spelling patterns. Word views include English dictionary glosses and lemmas; phrase views show word-by-word glosses, not translations. Long pattern headers have hover text and a more/less toggle. Missing dictionary data does not prevent exploration.
+
+Definitions/inflections: English Wiktionary via Kaikki (2026-10-30), CC BY-SA 3.0 / GFDL. See `docs/sources.html`. The pinned extract in `source_text/lexicon/` permits offline builds; regenerate with `python3 scripts/kaikki_extract.py DICTIONARY.jsonl docs/data/tokens.json source_text/lexicon/wiktionary-extract.json --language de --url https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl --published 2026-10-30`, then update its SHA-256 in `scripts/glossary.py`. The extractor excludes auxiliary labels from inflection tables. Homographs retain separate parts of speech; possessive declensions have a reviewed priority rule. Counts are spelling counts, not context-disambiguated semantic counts. Historical spellings and names can lack glosses.

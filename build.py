@@ -503,6 +503,14 @@ def build(source_path: Path, out_dir: Path):
         chunk_row["rarity_sum"] = round(verse_rarity.get(vid, 0.0), 3)
         chunk_row["hapax_count"] = verse_hapax.get(vid, 0)
 
+    from scripts.glossary import build_glossary
+    glossary, glossary_stats, source = build_glossary(tokens, Path(__file__).parent / "source_text")
+    (data_dir / "glossary.json").write_text(json.dumps({
+        "meta": {"lang": "de", "dir": "ltr"}, "source": source,
+        "coverage": dict(glossary_stats), **glossary,
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Glossary: {glossary_stats}")
+
     instance_meta_path = Path(__file__).resolve().parent / "instance-meta.json"
     instance_meta = json.loads(instance_meta_path.read_text(encoding="utf-8")) if instance_meta_path.exists() else {}
     instance_payload = {
